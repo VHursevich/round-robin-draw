@@ -1,0 +1,58 @@
+:root { --ink:#171f2b; --paper:#f7f8fa; --rule:#bcc4ce; --lime:#dbf04d; --gray:#465668 }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(94%,78rem); margin:1.75rem auto }
+header,.line,.tools,.rounds { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem }
+header,.line { justify-content:space-between }
+header { padding-bottom:1rem; border-bottom:3px solid }
+h1,h2 { margin:0; line-height:1.03; font-weight:850; letter-spacing:-.05em }
+h1 { font-size:clamp(2rem,4vw,3.8rem) }
+h2 { font-size:1.6rem; padding:.45rem 0 }
+button,select,input,textarea { font:inherit; color:inherit; background:white; padding:.5rem .85rem; border:1px solid var(--rule); border-radius:4px; min-height:42px }
+button,select { cursor:pointer; font-weight:650 }
+button:enabled:hover,select:hover { border-color:var(--ink); box-shadow:0 2px 0 var(--ink) }
+button:disabled { cursor:default; opacity:.5 }
+button.accent { background:var(--lime); border-color:var(--ink) }
+:focus-visible { outline:3px solid #1254bd; outline-offset:2px }
+.line { margin:.85rem 0 }
+#status { font-size:1.05rem }
+small,footer,p { color:var(--gray); font-size:.92rem }
+#notice:empty,#validation:empty { display:none }
+#notice,#validation { color:#9c3120; font-weight:600 }
+.league { display:grid; grid-template-columns:1.15fr 1fr; gap:3.5vw; margin:1.6rem 0 }
+.rounds { flex-wrap:nowrap; margin-bottom:.65rem }
+.rounds select { flex:1; text-align:center; font-size:1.1rem; color:white; background:var(--ink); border-color:var(--ink) }
+.match { display:grid; grid-template-columns:minmax(0,1fr) 3.5rem auto 3.5rem minmax(0,1fr) 4.5rem; gap:.5rem; align-items:center; min-height:5rem; border-bottom:1px solid var(--rule); padding:.75rem 0 }
+.match label { font-weight:650; overflow-wrap:anywhere }
+.match label:first-child { text-align:right }
+.match input { min-width:0; width:100%; text-align:center; font-weight:750; font-size:1.25rem; padding:.35rem 0 }
+.match button { padding:.3rem; font-size:.9rem }
+.match.saved input { background:var(--ink); color:white; border-color:var(--ink) }
+.match.saved button { background:transparent; color:var(--gray) }
+.match.changed button { border-color:var(--ink); background:var(--lime) }
+table { width:100%; border-collapse:collapse; text-align:right; margin-top:.65rem }
+th,td { padding:.65rem .35rem; border-bottom:1px solid var(--rule); font-size:.95rem }
+th { background:var(--ink); color:white; font-size:.82rem }
+td:first-child { color:var(--gray) }
+th:nth-child(2),td:nth-child(2) { text-align:left; font-weight:650; overflow-wrap:anywhere }
+td:last-child { background:#e9f2ad; font-weight:800 }
+footer { border-top:1px solid var(--rule); padding:1rem 0 }
+dialog { border:1px solid var(--ink); color:var(--ink); width:min(94%,29rem); padding:1.5rem }
+dialog::backdrop { background:#101e31a3 }
+textarea { width:100%; resize:vertical; margin:.4rem 0 }
+input[type=checkbox] { min-height:0; accent-color:var(--ink) }
+dialog .tools { justify-content:flex-end }
+@media (max-width:950px) {
+  .league { grid-template-columns:1fr; gap:1.5rem }
+  main { max-width:42rem }
+}
+@media (max-width:530px) {
+  main { margin-top:1rem }
+  .tools { gap:.25rem }
+  .tools button { padding:.3rem .4rem; font-size:.83rem }
+  .match { grid-template-columns:minmax(0,1fr) 2.45rem auto 2.45rem minmax(0,1fr) 3.2rem; gap:.22rem }
+  .match label,.match button,td,th { font-size:.8rem }
+  .match input { font-size:1rem }
+  th,td { padding:.55rem .18rem }
+  .league { margin-top:.8rem }
+}

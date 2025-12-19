@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Round robin · match desk</title>
+  <link rel="stylesheet" href="screen.css">
+  <script type="module" src="desk.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Round robin</h1>
+      <div class="tools">
+        <button id="backup">Backup</button>
+        <button id="restore">Open file</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <button id="csv">Fixtures CSV</button>
+        <button id="new" class="accent">New draw</button>
+      </div>
+    </header>
+    <div class="line"><strong id="status"></strong><small id="storage"></small></div>
+    <p id="notice" role="status"></p>
+    <div class="league">
+      <section>
+        <div class="rounds">
+          <button type="button" id="previous" aria-label="Previous round">←</button>
+          <select id="round" aria-label="Round"></select>
+          <button type="button" id="next" aria-label="Next round">→</button>
+        </div>
+        <div id="matches"></div>
+        <div class="line"><span id="bye"></span><button id="undo">Undo last</button></div>
+        <p>Home team on the left. Save a score with Enter or Save. Clear a saved result to mark the game unplayed.</p>
+      </section>
+      <section>
+        <h2>Standings</h2>
+        <table>
+          <thead><tr>
+            <th>#</th><th>Team</th><th title="Played">P</th>
+            <th title="Wins">W</th><th title="Draws">D</th><th title="Losses">L</th>
+            <th title="Scored">F</th><th title="Conceded">A</th>
+            <th title="Goal difference">±</th><th>Pts</th>
+          </tr></thead>
+          <tbody id="table"></tbody>
+        </table>
+        <p>Three points for a win, one for a draw. Ties go to goal difference, then goals scored. Equal records share a rank.</p>
+      </section>
+    </div>
+    <footer>Saved scores live in this browser. Download a backup to move the draw to another device. Undo history ends on reload.</footer>
+  </main>
+  <dialog id="setup">
+    <form id="create">
+      <h2>New draw</h2>
+      <label for="names">One team per line, 2–32 teams</label>
+      <textarea id="names" rows="8" maxlength="2700" required></textarea>
+      <label><input id="twice" type="checkbox"> Play a return leg with sides reversed</label>
+      <p>Making a draw replaces this league. Back it up first to keep its scores.</p>
+      <p id="validation" role="alert"></p>
+      <div class="tools"><button id="cancel" type="button">Cancel</button><button class="accent">Make draw</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
